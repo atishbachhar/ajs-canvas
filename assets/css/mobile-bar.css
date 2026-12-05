@@ -1,0 +1,114 @@
+/*!
+ * AJS Canvas — tablet & mobile bottom bar (loaded whenever the bar is on,
+ * including pages that use a builder header instead of the theme header).
+ */
+
+.ajs-mbar {
+	display: none;
+}
+
+/* ------------------------------------- Tablet & mobile bottom bar */
+@media (max-width: 1024px) {
+	body.ajs-has-mbar {
+		--ajs-mbar-h: 64px;
+		--ajs-mbar-space: calc(var(--ajs-mbar-h) + env(safe-area-inset-bottom, 0px));
+		padding-bottom: var(--ajs-mbar-space);
+	}
+
+	.ajs-mbar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 9995;
+		display: grid;
+		grid-template-columns: repeat(var(--ajs-mbar-cols, 4), minmax(0, 1fr));
+		height: var(--ajs-mbar-space);
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+		background: var(--ajs-header-bg, #0d2757);
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.18);
+	}
+
+	.ajs-mbar__item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 3px;
+		min-width: 0;
+		padding: 6px 4px;
+		color: var(--ajs-header-text, #fff);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition: color 0.2s ease;
+	}
+
+	.ajs-mbar__item:hover,
+	.ajs-mbar__item:focus-visible,
+	.ajs-mbar__item.is-current,
+	body:has(#ajs-nav-toggle:checked) .ajs-mbar__menu {
+		color: var(--ajs-header-hover, #7cc4ff);
+	}
+
+	.ajs-mbar__item.is-current::before,
+	body:has(#ajs-nav-toggle:checked) .ajs-mbar__menu::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 30%;
+		right: 30%;
+		height: 3px;
+		border-radius: 0 0 3px 3px;
+		background: currentColor;
+	}
+
+	.ajs-mbar__item:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -4px;
+	}
+
+	.ajs-mbar__icon {
+		position: relative;
+		display: inline-flex;
+	}
+
+	.ajs-mbar__label {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.ajs-mbar__count {
+		position: absolute;
+		top: -6px;
+		right: -10px;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border-radius: 999px;
+		background: var(--ajs-header-btn-bg, #184aa7);
+		box-shadow: 0 0 0 2px var(--ajs-header-bg, #0d2757);
+		color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 18px;
+		text-align: center;
+	}
+
+	.ajs-mbar__count.is-empty {
+		display: none;
+	}
+
+	/* Keep the floating buttons above the bar. */
+	.ajs-has-mbar .ajs-float {
+		bottom: calc(var(--ajs-mbar-space) + 14px);
+	}
+}

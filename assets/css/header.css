@@ -1,0 +1,938 @@
+/*!
+ * AJS Canvas — site header.
+ *
+ * Desktop (>1024px): logo · navigation (left / center / right) · search · button.
+ * Tablet & mobile (≤1024px): menu toggle · logo (centred) · button; navigation
+ * and search open in a drop-down panel (CSS-only checkbox toggle).
+ *
+ * Variables are set from Customize → AJS Canvas Options → Header.
+ */
+
+.site-header {
+	--ajs-header-bg: #0d2757;
+	--ajs-header-text: #ffffff;
+	--ajs-header-hover: #7cc4ff;
+	--ajs-header-btn-bg: #184aa7;
+	--ajs-header-btn-text: #ffffff;
+	--ajs-header-h: 86px;
+	--ajs-header-h-mobile: 68px;
+	--ajs-header-line: color-mix(in srgb, var(--ajs-header-text) 22%, transparent);
+	--ajs-logo-w: 290px;
+	--ajs-logo-w-tablet: 200px;
+	--ajs-logo-w-mobile: 150px;
+	position: relative;
+	z-index: 90;
+	background: var(--ajs-header-bg);
+	color: var(--ajs-header-text);
+}
+
+.ajs-canvas-sticky-header .site-header {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 100;
+}
+
+.site-header__banner img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Announcement bar / extra bar (used by some templates). */
+.site-header__promo {
+	padding: 12px 0;
+	background: var(--ajs-canvas-dark);
+	color: #fff;
+	text-align: center;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.site-header__promo-link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-header__promo-link:hover {
+	text-decoration: underline;
+}
+
+.site-header__bar {
+	border-bottom: 1px solid var(--ajs-canvas-border);
+}
+
+/* ------------------------------------------------------------ Header row */
+.site-header__inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: clamp(16px, 2.5vw, 40px);
+	min-height: var(--ajs-header-h);
+}
+
+/* Desktop: the panel wrapper is transparent, nav is a direct flex item. */
+.site-header__menu-wrap {
+	display: contents;
+}
+
+.site-header__panel-search {
+	display: none;
+}
+
+/* ---------------------------------------------------------------- Logo */
+.site-branding {
+	flex: 0 0 auto;
+	min-width: 0;
+	line-height: 0;
+}
+
+.site-branding .custom-logo-link {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.site-header .custom-logo {
+	display: block;
+	width: var(--ajs-logo-w);
+	max-width: 100%;
+	max-height: none;
+	height: auto;
+	object-fit: contain;
+}
+
+.site-branding__text {
+	line-height: 1.2;
+}
+
+.site-title {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 900;
+	letter-spacing: 0.01em;
+}
+
+.site-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-description {
+	margin: 2px 0 0;
+	color: inherit;
+	opacity: 0.75;
+	font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------- Navigation */
+.site-nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-nav .menu--primary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+}
+
+.site-nav li {
+	position: relative;
+}
+
+.site-nav a {
+	position: relative;
+	display: block;
+	padding: 10px 14px;
+	color: var(--ajs-header-text);
+	font-size: 17px;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	text-transform: capitalize;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+/* Animated underline on top-level items. */
+.site-nav .menu--primary > li > a::after {
+	content: "";
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: 4px;
+	height: 2px;
+	background: currentColor;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav .current-menu-item > a,
+.site-nav .current-menu-ancestor > a,
+.site-nav .current_page_item > a {
+	color: var(--ajs-header-hover);
+}
+
+.site-nav .menu--primary > li > a:hover::after,
+.site-nav .menu--primary > li > a:focus-visible::after,
+.site-nav .menu--primary > .current-menu-item > a::after,
+.site-nav .menu--primary > .current-menu-ancestor > a::after,
+.site-nav .menu--primary > .current_page_item > a::after {
+	transform: scaleX(1);
+}
+
+/* Dropdown arrow for items with children. */
+.site-nav .menu-item-has-children > a,
+.site-nav .page_item_has_children > a {
+	padding-right: 28px;
+}
+
+.site-nav .menu-item-has-children > a::before,
+.site-nav .page_item_has_children > a::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	width: 6px;
+	height: 6px;
+	margin-top: -5px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+
+.site-nav .sub-menu,
+.site-nav .children {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 50;
+	min-width: 230px;
+	padding: 8px;
+	background: #fff;
+	border-radius: 10px;
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(8px);
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.site-nav li:hover > .sub-menu,
+.site-nav li:focus-within > .sub-menu,
+.site-nav li:hover > .children,
+.site-nav li:focus-within > .children {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+
+.site-nav .sub-menu a,
+.site-nav .children a {
+	padding: 9px 12px;
+	border-radius: 6px;
+	color: var(--ajs-canvas-ink);
+	font-size: 0.92rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.site-nav .sub-menu a:hover,
+.site-nav .children a:hover,
+.site-nav .sub-menu .current-menu-item > a {
+	background: var(--ajs-canvas-surface);
+	color: var(--ajs-canvas-primary);
+}
+
+.site-nav .sub-menu a::before,
+.site-nav .children a::before {
+	right: 10px;
+	transform: rotate(-45deg);
+}
+
+/* --------------------------------------------- Navigation alignment */
+.site-header__inner--nav-left .site-nav {
+	margin-inline-end: auto;
+}
+
+.site-header__inner--nav-center .site-branding,
+.site-header__inner--nav-center .site-header__actions {
+	flex: 1 1 0;
+}
+
+.site-header__inner--nav-center .site-header__actions {
+	justify-content: flex-end;
+}
+
+.site-header__inner--nav-center .site-nav .menu--primary {
+	justify-content: center;
+}
+
+.site-header__inner--nav-right .site-branding {
+	margin-inline-end: auto;
+}
+
+/* ------------------------------------------------------ Search + button */
+.site-header__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 12px;
+}
+
+.header-search {
+	position: relative;
+}
+
+.header-search__toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--ajs-header-line);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ajs-header-text);
+	cursor: pointer;
+	transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-search__toggle:hover,
+.header-search__toggle:focus-visible,
+.header-search__toggle[aria-expanded="true"] {
+	border-color: var(--ajs-header-hover);
+	color: var(--ajs-header-hover);
+}
+
+.header-search__panel {
+	position: absolute;
+	top: calc(100% + 12px);
+	right: 0;
+	z-index: 60;
+	width: min(380px, 90vw);
+	padding: 12px;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.header-search__panel[hidden] {
+	display: none !important;
+}
+
+.site-header :is(.header-search__panel, .site-header__panel-search) :is(.search-form, .woocommerce-product-search) {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 8px;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.site-header :is(.header-search__panel, .site-header__panel-search) .search-field {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 11px 14px;
+	border: 1px solid var(--ajs-canvas-border);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--ajs-canvas-ink);
+}
+
+.site-header :is(.header-search__panel, .site-header__panel-search) :is(.search-submit, button) {
+	flex: 0 0 auto;
+	padding: 11px 16px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--ajs-header-btn-bg);
+	color: var(--ajs-header-btn-text);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.site-header__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 24px;
+	border-radius: 10px;
+	background: var(--ajs-header-btn-bg);
+	color: var(--ajs-header-btn-text);
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-header__button:hover,
+.site-header__button:focus-visible {
+	color: var(--ajs-header-btn-text);
+	filter: brightness(1.12);
+	transform: translateY(-1px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Cart / account links (used when enabled by templates). */
+.site-header__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	color: inherit;
+	text-decoration: none;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+}
+
+.site-header__action:hover {
+	color: var(--ajs-header-hover);
+}
+
+.site-header__action svg {
+	width: 22px;
+	height: 22px;
+}
+
+.site-header__cart-icon {
+	position: relative;
+	display: inline-flex;
+}
+
+.site-header__cart-count {
+	position: absolute;
+	top: -8px;
+	right: -10px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border-radius: 999px;
+	background: var(--ajs-canvas-primary);
+	color: #fff;
+	font-size: 0.68rem;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+}
+
+.site-header__action {
+	padding: 6px 4px;
+	color: var(--ajs-header-text);
+	white-space: nowrap;
+	transition: color 0.2s ease;
+}
+
+.site-header__action:hover,
+.site-header__action:focus-visible {
+	color: var(--ajs-header-hover);
+}
+
+.site-header__cart-count {
+	background: var(--ajs-header-btn-bg);
+	box-shadow: 0 0 0 2px var(--ajs-header-bg);
+}
+
+.site-header__cart-total:empty {
+	display: none;
+}
+
+/* Announcement bar. */
+.site-header__promo {
+	padding: 9px 0;
+	font-size: 0.8rem;
+	line-height: 1.4;
+}
+
+.site-header__promo-link {
+	text-underline-offset: 3px;
+}
+
+/* Announcement bar: two editable grids. */
+.site-header__promo-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	gap: 8px 28px;
+}
+
+.site-header__promo-cell {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.site-header__promo-cell:empty {
+	display: none;
+}
+
+/* If only one grid has text, let it use the full width. */
+.site-header__promo-grid:has(.site-header__promo-cell:empty) {
+	grid-template-columns: 1fr;
+}
+
+.site-header__promo-cell a {
+	color: inherit;
+}
+
+/* The custom corner marks belong to the main header row only. */
+.site-header__promo .ajs-canvas-container::before,
+.site-header__promo .ajs-canvas-container::after {
+	content: none;
+}
+
+/* "My account" link in the mobile panel (phones only). */
+.site-header__panel-account {
+	display: none;
+}
+
+/* Drawer head, backdrop and bottom bar: tablet & mobile only. */
+.site-header__panel-head,
+.nav-backdrop {
+	display: none;
+}
+
+/* Sub-menu toggle buttons are for tablet & mobile only. */
+.submenu-toggle {
+	display: none;
+}
+
+/* ------------------------------------------------------ Menu toggle */
+.nav-toggle__checkbox {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
+
+.nav-toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--ajs-header-line);
+	border-radius: 10px;
+	color: var(--ajs-header-text);
+	cursor: pointer;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-toggle:hover {
+	border-color: var(--ajs-header-hover);
+	color: var(--ajs-header-hover);
+}
+
+.nav-toggle__checkbox:focus-visible + .nav-toggle {
+	outline: 2px solid var(--ajs-header-hover);
+	outline-offset: 2px;
+}
+
+.nav-toggle__icon--close,
+.nav-toggle__checkbox:checked + .nav-toggle .nav-toggle__icon--open {
+	display: none;
+}
+
+.nav-toggle__checkbox:checked + .nav-toggle .nav-toggle__icon--close {
+	display: block;
+}
+
+/* ------------------------------------------- Tablet & mobile (≤1024px) */
+@media (max-width: 1024px) {
+	.site-header__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		gap: 12px;
+		min-height: var(--ajs-header-h-mobile);
+	}
+
+	.nav-toggle {
+		display: inline-flex;
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: start;
+	}
+
+	.site-branding {
+		grid-column: 2;
+		grid-row: 1;
+		justify-self: center;
+		text-align: center;
+	}
+
+	.site-header .custom-logo {
+		width: var(--ajs-logo-w-tablet);
+	}
+
+	.site-title {
+		font-size: 1.3rem;
+	}
+
+	.site-header__actions {
+		grid-column: 3;
+		grid-row: 1;
+		justify-self: end;
+		min-width: 0;
+	}
+
+	/* The search icon moves into the menu panel. */
+	.site-header__actions .header-search,
+	.site-header__button--desktop {
+		display: none;
+	}
+
+	/* Account & cart: icons only. */
+	.site-header__actions {
+		gap: 10px;
+	}
+
+	.site-header__action--account span,
+	.site-header__cart-total {
+		display: none;
+	}
+
+	.site-header__button {
+		max-width: 100%;
+		padding: 10px 16px;
+		font-size: 14px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* Slide-in menu drawer (fixed, so it also opens from the bottom bar
+	 * when the page is scrolled). Stops above the bottom bar. */
+	.site-header__menu-wrap {
+		position: fixed;
+		top: var(--wp-admin--admin-bar--height, 0px);
+		bottom: var(--ajs-mbar-space, 0px);
+		left: 0;
+		z-index: 1001;
+		display: block;
+		width: min(86vw, 380px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--ajs-header-bg);
+		box-shadow: 12px 0 40px rgba(0, 0, 0, 0.3);
+		transform: translateX(-104%);
+		visibility: hidden;
+		transition: transform 0.3s ease, visibility 0.3s;
+	}
+
+	.nav-toggle__checkbox:checked ~ .site-header__menu-wrap {
+		transform: none;
+		visibility: visible;
+	}
+
+	.nav-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 1000;
+		display: block;
+		background: rgba(8, 15, 35, 0.55);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0.3s;
+		cursor: pointer;
+	}
+
+	.nav-toggle__checkbox:checked ~ .nav-backdrop {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	body:has(#ajs-nav-toggle:checked) {
+		overflow: hidden;
+	}
+
+	body:has(#ajs-nav-toggle:checked) .ajs-float {
+		display: none;
+	}
+
+	.site-header__panel-head {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 14px var(--ajs-canvas-pad);
+		background: var(--ajs-header-bg);
+		border-bottom: 1px solid var(--ajs-header-line);
+	}
+
+	.site-header__panel-title {
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		opacity: 0.8;
+	}
+
+	.nav-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border: 1px solid var(--ajs-header-line);
+		border-radius: 10px;
+		color: var(--ajs-header-text);
+		cursor: pointer;
+	}
+
+	.nav-close:hover {
+		border-color: var(--ajs-header-hover);
+		color: var(--ajs-header-hover);
+	}
+
+	/* With the bottom bar: cart & account live there, not in the header. */
+	.ajs-has-mbar .site-header__action--account,
+	.ajs-has-mbar .site-header__action--cart,
+	.ajs-has-mbar .site-header__panel-account {
+		display: none;
+	}
+
+	.site-header__panel-search {
+		display: block;
+		padding: 16px var(--ajs-canvas-pad) 4px;
+	}
+
+	.site-nav {
+		margin: 0;
+	}
+
+	.site-nav .menu--primary {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 8px var(--ajs-canvas-pad) 16px;
+	}
+
+	.site-nav .menu--primary > li {
+		border-bottom: 1px solid var(--ajs-header-line);
+	}
+
+	.site-nav .menu--primary > li:last-child {
+		border-bottom: 0;
+	}
+
+	.site-nav a {
+		padding: 14px 4px;
+	}
+
+	.site-nav .menu--primary > li > a::after,
+	.site-nav .menu-item-has-children > a::before,
+	.site-nav .page_item_has_children > a::before {
+		display: none;
+	}
+
+	/* Parent row: link + arrow button; sub-menu below, collapsed. */
+	.site-nav .menu-item-has-children,
+	.site-nav .page_item_has_children {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.site-nav .menu-item-has-children > a,
+	.site-nav .page_item_has_children > a {
+		flex: 1 1 0;
+		min-width: 0;
+		padding-right: 4px;
+	}
+
+	.submenu-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 1px solid var(--ajs-header-line);
+		border-radius: 8px;
+		background: transparent;
+		color: var(--ajs-header-text);
+		cursor: pointer;
+		transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+	}
+
+	.submenu-toggle svg {
+		transition: transform 0.2s ease;
+	}
+
+	.submenu-toggle:hover,
+	.submenu-toggle:focus-visible,
+	.is-open > .submenu-toggle {
+		border-color: var(--ajs-header-hover);
+		color: var(--ajs-header-hover);
+	}
+
+	.is-open > .submenu-toggle svg {
+		transform: rotate(180deg);
+	}
+
+	/* Collapsed by default; hover/focus no longer open them here (that rule
+	 * only changes opacity), only the arrow button's .is-open does. */
+	.site-nav .sub-menu,
+	.site-nav .children {
+		position: static;
+		display: none;
+		flex: 0 0 100%;
+		min-width: 0;
+		padding: 0 0 10px 14px;
+		background: transparent;
+		border-radius: 0;
+		box-shadow: none;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition: none;
+	}
+
+	.site-nav li.is-open > .sub-menu,
+	.site-nav li.is-open > .children {
+		display: block;
+	}
+
+	.site-nav .sub-menu .sub-menu {
+		padding-bottom: 4px;
+	}
+
+	.site-nav .sub-menu a,
+	.site-nav .children a {
+		padding: 9px 4px;
+		color: var(--ajs-header-text);
+		opacity: 0.85;
+	}
+
+	.site-nav .sub-menu a:hover,
+	.site-nav .children a:hover {
+		background: transparent;
+		color: var(--ajs-header-hover);
+		opacity: 1;
+	}
+
+	/* Decorative corner marks from the custom header styles. */
+	.site-header .ajs-canvas-container::before,
+	.site-header .ajs-canvas-container::after {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------------------- Mobile */
+@media (max-width: 600px) {
+	.site-header {
+		--ajs-header-h-mobile: 62px;
+	}
+
+	.site-header__inner {
+		gap: 8px;
+	}
+
+	.site-header .custom-logo {
+		width: var(--ajs-logo-w-mobile);
+	}
+
+	/* Phones: account moves into the menu panel; cart icon stays. */
+	.site-header__action--account {
+		display: none;
+	}
+
+	.site-header__actions {
+		gap: 8px;
+	}
+
+	.site-header__panel-account {
+		display: block;
+		padding: 0 var(--ajs-canvas-pad) 18px;
+	}
+
+	.site-header__panel-account a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 12px;
+		border: 1px solid var(--ajs-header-line);
+		border-radius: 10px;
+		color: var(--ajs-header-text);
+		text-decoration: none;
+	}
+
+	.site-header__panel-account svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.site-header__promo {
+		padding: 7px 0;
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+	}
+
+	.site-header__promo-grid {
+		gap: 4px 12px;
+	}
+
+	.site-title {
+		font-size: 1.15rem;
+	}
+
+	.site-description {
+		display: none;
+	}
+
+	.nav-toggle {
+		width: 40px;
+		height: 40px;
+	}
+
+	.site-header__button {
+		padding: 8px 12px;
+		border-radius: 8px;
+		font-size: 12px;
+		letter-spacing: 0.02em;
+	}
+}
+
+@keyframes ajs-header-panel {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-nav a::after,
+	.site-nav .sub-menu,
+	.site-header__button {
+		transition: none;
+	}
+
+	.nav-toggle__checkbox:checked ~ .site-header__menu-wrap {
+		animation: none;
+	}
+}
+
+/* Logo per device: <picture> wrapper is layout-neutral. */
+.site-branding .custom-logo-picture {
+	display: contents;
+}
